@@ -1,73 +1,73 @@
 # ILM Tours Trip Management
 
-Plugin WordPress untuk mengelola paket perjalanan (*Trip Packages*), destinasi, hotel, galeri, registrasi, dan pencatatan pembayaran untuk ILM Tours. Plugin ini dirancang sebagai pengganti arsitektur ACF + Fluent Forms dengan struktur native WordPress dan kompatibilitas Elementor.
+A WordPress plugin for managing Trip Packages, Destinations, Hotels, Galleries, Registrations, and Payment Entries for ILM Tours. Designed to replace the ACF + Fluent Forms setup with native WordPress structures and Elementor compatibility.
 
-## Fitur Utama
+## Key Features
 
-- **Custom Post Types (CPT) Native** — Mengelola `trip-packages`, `destination`, dan `hotel` langsung dari dashboard admin WordPress.
-- **Database Meta & Pembayaran Custom** — Tabel khusus `{prefix}ilm_payment_entries` untuk menyimpan permintaan/entri pembayaran secara terstruktur.
-- **Lapisan Kompatibilitas ACF** — `class-ilm-acf-compat.php` menjaga agar layout Elementor yang sebelumnya mengandalkan field ACF tetap berjalan.
-- **Galeri Admin** — Pengelolaan galeri media perjalanan langsung melalui panel admin plugin.
-- **Email Notifikasi** — Utilitas pengiriman email untuk alur registrasi/pembayaran.
-- **Alat Migrasi** — Kelas `tools/class-ilm-migration.php` untuk membantu migrasi data lama ke struktur baru.
+- **Native Custom Post Types (CPTs)** — Manages `trip-packages`, `destination`, and `hotel` directly from WordPress Admin.
+- **Custom Meta & Payment Tables** — Dedicated `{prefix}ilm_payment_entries` table for storing payment requests and entries cleanly.
+- **ACF Compatibility Layer** — `class-ilm-acf-compat.php` keeps existing Elementor layouts working seamlessly without requiring ACF.
+- **Gallery Admin** — Manage trip media galleries directly within the plugin admin panel.
+- **Email Notifications** — Built-in email utility for registration and payment workflows.
+- **Migration Tool** — `tools/class-ilm-migration.php` helps migrate legacy data into the new plugin schema.
 
-## Struktur Folder
+## Directory Structure
 
 ```text
 ilm-trip-manager/
-├── ilm-trip-manager.php            # Entry point, autoloader PSR-like, dan hook aktivasi
+├── ilm-trip-manager.php                 # Entry point, PSR-like autoloader & activation hooks
 ├── admin/
-│   ├── class-ilm-admin.php         # Menu & halaman pengaturan admin
-│   ├── class-ilm-gallery-admin.php # Antarmuka pengelolaan galeri
-│   └── class-ilm-payment-entries-list.php # Tabel daftar entri pembayaran
+│   ├── class-ilm-admin.php              # Admin menus & settings pages
+│   ├── class-ilm-gallery-admin.php      # Gallery management UI
+│   └── class-ilm-payment-entries-list.php # Payment entries list table
 ├── frontend/
-│   └── class-ilm-shortcodes.php    # Shortcode form registrasi & pembayaran
+│   └── class-ilm-shortcodes.php         # Registration & payment form shortcodes
 ├── includes/
-│   ├── class-ilm-acf-compat.php    # Kompatibilitas field untuk Elementor
-│   ├── class-ilm-core.php          # Bootstrap & inisialisasi hook plugin
-│   ├── class-ilm-cpt.php           # Registrasi CPT (trip-packages, destination, hotel)
-│   ├── class-ilm-db.php            # Pembuatan & query tabel database custom
-│   ├── class-ilm-email.php         # Pengiriman email notifikasi
-│   ├── class-ilm-gallery.php       # Logika data galeri
-│   ├── class-ilm-meta.php          # Pengelolaan metadata custom
-│   └── class-ilm-payment.php       # Logika pencatatan pembayaran
+│   ├── class-ilm-acf-compat.php         # Elementor field compatibility layer
+│   ├── class-ilm-core.php               # Plugin bootstrap & hook registration
+│   ├── class-ilm-cpt.php                # CPT registration (trip-packages, destination, hotel)
+│   ├── class-ilm-db.php                 # Custom database table creation & queries
+│   ├── class-ilm-email.php              # Email notification utility
+│   ├── class-ilm-gallery.php            # Gallery data logic
+│   ├── class-ilm-meta.php               # Custom metadata handling
+│   └── class-ilm-payment.php            # Payment recording logic
 └── tools/
-    └── class-ilm-migration.php     # Utilitas migrasi data
+    └── class-ilm-migration.php          # Legacy data migration helper
 ```
 
-## Instalasi & Persyaratan
+## Requirements & Installation
 
-- WordPress dengan PHP 7.4+ (disarankan PHP 8.0+)
+- WordPress with PHP 7.4+ (PHP 8.0+ recommended)
 
-Langkah instalasi:
-1. Upload folder `ilm-trip-manager` ke direktori `/wp-content/plugins/`.
-2. Aktifkan plugin melalui menu **Plugins** di WordPress Admin.
-3. Saat diaktifkan, plugin otomatis membuat tabel database yang dibutuhkan dan menjalankan `flush_rewrite_rules()`.
+Installation steps:
+1. Upload the `ilm-trip-manager` folder to `/wp-content/plugins/`.
+2. Activate the plugin from the **Plugins** screen in WordPress Admin.
+3. On activation, custom database tables are created automatically and rewrite rules are flushed.
 
-## Penggunaan
+## Usage
 
-- **Trips, Destinations, Hotels** — Kelola melalui menu **ILM Tours** di dashboard WordPress Admin.
-- **Pengaturan Pembayaran** — Atur tautan Stripe dan lokasi kantor melalui **ILM Tours → Settings**.
-- **Dokumen Registrasi** — Upload file PDF registrasi global melalui **ILM Tours → Settings**.
+- **Trips, Destinations, Hotels** — Manage items under the **ILM Tours** menu in WordPress Admin.
+- **Payment Settings** — Configure your Stripe link and office location under **ILM Tours → Settings**.
+- **Registration Document** — Upload the global registration PDF under **ILM Tours → Settings**.
 
-### Shortcode
+### Shortcodes
 
-| Shortcode | Fungsi |
+| Shortcode | Description |
 | --- | --- |
-| `[ilm_registration_form]` | Menampilkan tombol/tautan formulir registrasi perjalanan |
-| `[ilm_payment_form]` | Menampilkan formulir pilihan dan konfirmasi pembayaran |
+| `[ilm_registration_form]` | Renders the trip registration form button/link |
+| `[ilm_payment_form]` | Renders the payment selection and confirmation form |
 
-### Kustomisasi Logo PayNow
+### Customizing the PayNow Logo
 
-URL logo PayNow pada form pembayaran tidak di-hardcode ke domain staging. Anda dapat mengaturnya melalui filter `ilm_trip_paynow_logo_url` di theme atau plugin kustom:
+The PayNow logo URL is not hardcoded to a staging domain. Override it using the `ilm_trip_paynow_logo_url` filter in your theme or custom plugin:
 
 ```php
 add_filter( 'ilm_trip_paynow_logo_url', function () {
-    return 'https://domain-anda.com/path/to/paynow-logo.png';
+    return 'https://your-domain.com/path/to/paynow-logo.png';
 } );
 ```
 
-## Catatan Keamanan
+## Security Notes
 
-- Tidak ada credential API, tautan pembayaran produksi, atau data sensitif yang disimpan di repository ini.
-- Seluruh konfigurasi sensitif (seperti tautan pembayaran Stripe dan alamat kantor) diisi melalui menu pengaturan WordPress Admin.
+- No API credentials, production payment links, or sensitive data are stored in this repository.
+- All environment-specific configuration (such as Stripe payment links and office addresses) is managed through WordPress Admin settings.
